@@ -178,6 +178,7 @@
       }
     }
     showLogin("세션이 만료됐어요. 다시 로그인해 주세요.");
+    initGoogle();
   }
 
   var toastTimer = null;
@@ -563,7 +564,10 @@
 
   /* ---------- 로그인 ---------- */
 
+  var googleReady = false;
+
   function initGoogle() {
+    if (googleReady) return;
     if (!CLIENT_ID || CLIENT_ID.indexOf("YOUR_") === 0) {
       $("login-message").textContent = "config.js의 googleClientId를 먼저 채워 주세요.";
       return;
@@ -585,6 +589,7 @@
           locale: "ko",
           width: 280
         });
+        googleReady = true;
         return;
       }
       tries += 1;
@@ -666,8 +671,6 @@
       if (!document.hidden && readSession()) refreshFeed(state.tab);
     });
 
-    initGoogle();
-
     var session = readSession();
     if (sessionAlive(session)) {
       showApp();
@@ -681,6 +684,7 @@
     } else {
       clearSession();
       showLogin("");
+      initGoogle();
     }
   }
 
