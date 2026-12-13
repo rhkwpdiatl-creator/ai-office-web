@@ -429,6 +429,7 @@
         } else {
           fragment.appendChild(relayBadge(item));
           if (item.reply) fragment.appendChild(bubble(personaFor(item.source), item.reply, { time: stamp(item.replied_at) }));
+          else fragment.appendChild(typingBubble(item.source));
         }
       } else {
         fragment.appendChild(myBubble(item.message, item.created_at));
@@ -515,6 +516,8 @@
     $("mode-meeting").classList.toggle("active", state.mode === "meeting");
     $("turn-pills").classList.toggle("hidden", state.mode !== "meeting");
     $("chat-target").classList.toggle("hidden", state.mode === "meeting");
+    $("chat-input").placeholder =
+      state.mode === "meeting" ? "회의 주제나 지시를 입력하세요" : "메시지를 입력하세요";
     $("composer-hint").textContent =
       state.mode === "meeting"
         ? "🤝 자동 회의 · " + state.turns + "턴 · 첫 턴은 메타 뮤즈, 이후 피클 AI와 번갈아 답해요."
